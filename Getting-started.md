@@ -1,10 +1,8 @@
+# Download
 
+## Download from releases
 
-## Download
-
-### Download from releases
-
-E.g. get from the releases page.
+Get the latest release by using the commands below.
 
 ```bash
 # for mac
@@ -13,7 +11,7 @@ curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.3/goat_mac
 curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.3/goat_ubuntu_0.1.3" > goat && chmod +x goat
 ```
 
-### Build from source
+## Build from source
 
 First download Rust if you haven't already.
 
