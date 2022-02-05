@@ -70,11 +70,11 @@ Adding `-i, --include-estimates` will force the search to include estimates for 
 
 #### URL format
 
-The `-u, --url` flag returns the underlying URL which is requested by `goat-cli`. Mainly used for debugging URLs.
+The `-u, --url` flag returns the underlying URL(s) which is requested by `goat-cli`. Mainly used for debugging URLs.
 
 ### Current man page
 
-```bash
+```
 goat-search 0.1.4
 Query the GoaT search API.
 
@@ -138,4 +138,53 @@ Not much to say about goat count other than the fact that it returns the number 
 
 `goat lookup` is very simple currently. It only requires a taxon NCBI ID, taxon name, or common name. It returns an NCBI tax-id, along with synonyms, authorities, and common names.
 
+`goat lookup` will perform a basic spell check if no results are found. For example:
+
+`goat lookup -t Pterophorsa` -> `Did you mean: Pterophorus, Petrophora, Pterophora?`
+
+A user can query multiple taxon ID's at the same time in a comma separated list. For example:
+
+`goat lookup -t "38942, 2405"`
+
+#### Current man page
+
+```
+goat-lookup 0.1.4
+Query the GoaT lookup API.
+
+USAGE:
+    goat lookup [OPTIONS]
+
+OPTIONS:
+    -h, --help             Print help information
+    -s, --size <size>      The number of results to return. [default: 10]
+    -t, --taxon <taxon>    The taxon to search. An NCBI taxon ID, or the name of a taxon at any
+                           rank.
+    -u, --url              Print lookup URL.
+    -V, --version          Print version information
+```
+
 # goat newick
+
+GoaT can also return trees. Given a clade, or a string of clades, a newick tree (cladogram) will be returned.
+
+```
+goat-newick 0.1.4
+Query the GoaT record API, and return a newick.
+
+USAGE:
+    goat newick [OPTIONS]
+
+OPTIONS:
+    -h, --help             Print help information
+    -r, --rank <rank>      The number of results to return. [default: species] [possible values:
+                           species, genus, family, order]
+    -t, --taxon <taxon>    The taxon to return a newick of. Multiple taxa will return the joint
+                           tree.
+    -u, --url              Print lookup URL.
+    -V, --version          Print version information
+```
+
+E.g. get a cladogram of the genera in the family Fabaceae:
+
+`goat newick -t "Fabaceae" -r genus`
