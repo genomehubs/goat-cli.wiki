@@ -146,7 +146,7 @@ A user can query multiple taxon ID's at the same time in a comma separated list.
 
 `goat lookup -t "38942, 2405"`
 
-#### Current man page
+### Current man page
 
 ```
 goat-lookup 0.1.4
