@@ -127,6 +127,7 @@ OPTIONS:
     -T, --tidy                       Print data in tidy format.
         --target-lists               Print target list data associated with each taxon.
     -u, --url                        Print the underlying GoaT API URL(s). Useful for debugging.
+    -v, --variables <variables>      Variable parser. Input a comma separated string of variables.
     -V, --version                    Print version information
 ```
 
