@@ -165,7 +165,15 @@ This will return all flowering plant species with genome sizes less than 100Mb. 
 
 `goat search -dgkt Magnoliopsida -e"genome_size < 100000000 AND chromosome_number = 40"`
 
-Note that `OR` is not yet supported, and there are plenty of hopefully helpful error messages should your expressions go awry.
+`OR` expressions can only be used in categorical variables, and are expressed using comma syntax:
+
+`goat search -dt 2759 -e'waca_1981 == waca-sch1, waca-sch5'`
+
+This will return results for both of those variable levels. If you want one, but want to exlude the other:
+
+`goat search -dt 2759 -e'waca_1981 == waca-sch1, !waca-sch5'`
+
+Use the exclamation mark operator before a category. Note (in BASH anyway) you will have to use single quotes, using double quotes may result in an error, as the exclamation mark is a reserved character.
 
 ## Querying `goat search` with multiple species
 
