@@ -1,159 +1,196 @@
-# Advanced use
-
 There are some features of `goat-cli` which may go beyond basic usage.
 
 ## `goat search` expressions
 
-A user can pass an expression to `goat search` to filter the query before it is returned. For a list of variables and the operators you can use, run `goat search --print-expression`.
+A user can pass an expression to `goat search` to filter the query before it is returned. For a list of variables and the operators you can use, run `goat search --print-expression`. In addition, at the bottom is a list of valid NCBI taxon ranks to pass to the `--tax-rank`.
+
+To explain this table briefly we can take the first two rows as examples. For the expression name (variable) assembly_date, we can use the operators in the third column on this variable. Include these in a query with the `-e` flag. For example:
+
+`goat search -dt Arabidopsis -v"assembly_date" -e"assembly_date > 2020-02-27"`
+
+Will find assemblies more recent than the given date. The min/max functions can be wrapped around the assembly date here:
+
+`goat search -dt Arabidopsis -v"assembly_date" -e"max(assembly_date) > 2020-02-27"`
+
+So we are not using the average of dates for each species, but the result of the corresponding function.
+
+The second row is assembly level, which is categorical, and most of the boolean operators applied to assembly_date make no sense here. For categorical variables only equality is supported.
+
+`goat search -dt Arabidopsis -v"assembly_level" -e"assembly_level == chromosome"`
+
+Select multiple categories with comma separated lists:
+
+`goat search -dt Arabidopsis -v"assembly_level" -e"assembly_level == chromosome, scaffold"`
 
 ```
-Variable names in GoaT, with functional operator annotation.
-+----------------------------------------------------------------------------------------------------------------+
-|        Expression Name         |          Display Name          |       Operators/Keywords       | Function(s) |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         assembly_date          |          Last updated          |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         assembly_level         |         Assembly level         | == complete genome, chromosome |             |
-|                                |                                |       , scaffold, contig       |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         assembly_span          |         Assembly span          |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           bioproject           |           Bioproject           |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           biosample            |           Biosample            |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       busco_completeness       |       BUSCO completeness       |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         busco_lineage          |          BUSCO string          |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|            c_value             |            C value             |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       c_value_cell_type        |       C value cell type        | == antennae, antennal gland, b |             |
-|                                |                                | lood cells, brain, buccal epit |             |
-|                                |                                | helium, coelomocytes, corneal  |             |
-|                                |                                | epithelium, digestive gland, d |             |
-|                                |                                | orsal fin clip, egg, embyro, e |             |
-|                                |                                | pidermis, exopodite, fibroblas |             |
-|                                |                                | ts, fin clips, germarium, gill |             |
-|                                |                                | s, haemocytes, heart cells, in |             |
-|                                |                                | dividual chromosomes, intestin |             |
-|                                |                                | e, kidney cells, legs, leukocy |             |
-|                                |                                | tes, liver, lung (culture), ma |             |
-|                                |                                | ntle, midgut, muscle cells, ne |             |
-|                                |                                | , not specified, oocytes, ovar |             |
-|                                |                                | ies, pancreas, pharynx, polypi |             |
-|                                |                                | de cells in suspension, red bl |             |
-|                                |                                | ood cells, retinal cells, sali |             |
-|                                |                                | vary gland, somatic cells, spe |             |
-|                                |                                | rm, spleen, tentacles, testes, |             |
-|                                |                                | thymus, tissue culture, vario  |             |
-|                                |                                | us, ventral hypodermal chord,  |             |
-|                                |                                | whole body, whole body squash  |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         c_value_method         |         C value method         | == biochemical analysis, bulk  |             |
-|                                |                                | fluorometric assay, complete g |             |
-|                                |                                | enome sequencing, feulgen dens |             |
-|                                |                                | itometry, feulgen image analys |             |
-|                                |                                | is densitometry, flow cytometr |             |
-|                                |                                | y, flow karyotyping, fluoresce |             |
-|                                |                                | nce fading analysis, gallocyan |             |
-|                                |                                | in chrom alum densitometry, me |             |
-|                                |                                | thyl green densitometry, not s |             |
-|                                |                                | pecified, static cell fluorome |             |
-|                                |                                | try, ultraviolet microscopy, u |             |
-|                                |                                |             nknown             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       chromosome_number        |       Chromosome number        |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           contig_n50           |           Contig N50           |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|          country_list          |          Country list          |             == gb              |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|        ebp_metric_date         |        EBP metric date         |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|            echabs92            |   EC Habitats Directive 1992   | == echabs92_annex_iib, echabs9 |             |
-|                                |                                | 2_annex_ivb, echabs92_annex_iv |             |
-|                                |                                |               a                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|     family_representative      |     family_representative      |             == cbp             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           gc_percent           |           GC percent           |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           gene_count           |           Gene count           |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|          genome_size           |          Genome size           |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       genome_size_draft        |       Genome size draft        |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|        genome_size_kmer        |        Genome size kmer        |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|          habreg_2017           | Conservation of Habitats and S |  == habreg-sch2, habreg-sch5   |             |
-|                                |    pecies Regulations 2017     |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         haploid_number         |         Haploid number         |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|          in_progress           |          in_progress           |            == dtol             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           insdc_open           |           insdc_open           |            == dtol             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|        insdc_submitted         |        insdc_submitted         |            == dtol             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|     isb_wildlife_act_1976      | Irish Statute Book Wildlife Ac |     == iwa-nsch3, iwa-sch5     |             |
-|                                |            t, 1976             |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           long_list            |           long_list            |             == asg             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         marhabreg-2017         | Conservation of Offshore Marin |       == marhabreg-sch1        |             |
-|                                | e Habitats and Species Regulat |                                |             |
-|                                |           ions 2017            |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|  mitochondrion_assembly_span   |       mitochondrion span       |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|    mitochondrion_gc_percent    |       mitochondrion GC%        |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           n_percent            |           N percent            |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|             nohit              |             No hit             |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|         other_priority         |         other_priority         |             == cbp             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|     plastid_assembly_span      |          plastid span          |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       plastid_gc_percent       |          plastid GC%           |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|             ploidy             |             Ploidy             |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-| protection_of_badgers_act_1992 | Protection of Badgers Act 1992 |          == badgers92          |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           published            |           published            |            == dtol             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|        sample_acquired         |        sample_acquired         |            == dtol             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|        sample_collected        |        sample_collected        |            == dtol             |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|      sample_collected_by       |      sample_collected_by       | == mba, nhm, rbge, kew, san, o |             |
-|                                |                                |               xf               |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           sample_sex           |           Sample sex           |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|          scaffold_n50          |          Scaffold N50          |    !=, <, <=, =, ==, >, >=     |  min, max   |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       sequencing_status        |       sequencing_status        | == published, insdc_open, insd |             |
-|                                |                                | c_submitted, in_progress, samp |             |
-|                                |                                | le_acquired, sample_collected  |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|       sex_determination        |       Sex Determination        |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|             target             |             Target             |    !=, <, <=, =, ==, >, >=     |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
-|           waca_1981            | Wildlife and Countryside Act 1 |    == waca-sch1, waca-sch5     |             |
-|                                |              981               |                                |             |
-+--------------------------------+--------------------------------+--------------------------------+-------------+
+ Variable names in GoaT, with functional operator annotation.
++-----------------------------------------------------------------------------------------------------------------------+
+|         Expression Name         |            Display Name            |       Operators/Keywords        | Function(s)  |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|          assembly_date          |            Last updated            |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         assembly_level          |           Assembly level           |       == complete genome,       |              |
+|                                 |                                    |  chromosome, scaffold, contig   |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|          assembly_span          |           Assembly span            |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           bioproject            |             Bioproject             |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|            biosample            |             Biosample              |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|       busco_completeness        |         BUSCO completeness         |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|          busco_lineage          |            BUSCO string            |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|             c_value             |              C value               |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        c_value_cell_type        |         C value cell type          |  == antennae, antennal gland,   |              |
+|                                 |                                    |   blood cells, brain, buccal    |              |
+|                                 |                                    |    epithelium, coelomocytes,    |              |
+|                                 |                                    |  corneal epithelium, digestive  |              |
+|                                 |                                    |  gland, dorsal fin clip, egg,   |              |
+|                                 |                                    |  embyro, epidermis, exopodite,  |              |
+|                                 |                                    |     fibroblasts, fin clips,     |              |
+|                                 |                                    |  germarium, gills, haemocytes,  |              |
+|                                 |                                    |     heart cells, individual     |              |
+|                                 |                                    | chromosomes, intestine, kidney  |              |
+|                                 |                                    |    cells, legs, leukocytes,     |              |
+|                                 |                                    | liver, lung (culture), mantle,  |              |
+|                                 |                                    |  midgut, muscle cells, ne, not  |              |
+|                                 |                                    |  specified, oocytes, ovaries,   |              |
+|                                 |                                    |   pancreas, pharynx, polypide   |              |
+|                                 |                                    | cells in suspension, red blood  |              |
+|                                 |                                    |      cells, retinal cells,      |              |
+|                                 |                                    | salivary gland, somatic cells,  |              |
+|                                 |                                    |    sperm, spleen, tentacles,    |              |
+|                                 |                                    |     testes, thymus, tissue      |              |
+|                                 |                                    |    culture, various, ventral    |              |
+|                                 |                                    |  hypodermal chord, whole body,  |              |
+|                                 |                                    |        whole body squash        |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         c_value_method          |           C value method           |  == biochemical analysis, bulk  |              |
+|                                 |                                    |  fluorometric assay, complete   |              |
+|                                 |                                    |   genome sequencing, feulgen    |              |
+|                                 |                                    |   densitometry, feulgen image   |              |
+|                                 |                                    |   analysis densitometry, flow   |              |
+|                                 |                                    |  cytometry, flow karyotyping,   |              |
+|                                 |                                    |  fluorescence fading analysis,  |              |
+|                                 |                                    |     gallocyanin chrom alum      |              |
+|                                 |                                    |   densitometry, methyl green    |              |
+|                                 |                                    |  densitometry, not specified,   |              |
+|                                 |                                    |    static cell fluorometry,     |              |
+|                                 |                                    |     ultraviolet microscopy,     |              |
+|                                 |                                    | unknown, biochemical analysis,  |              |
+|                                 |                                    |     feulgen image analysis      |              |
+|                                 |                                    |  densitometry, flow cytometry,  |              |
+|                                 |                                    |  feulgen densitometry, feulgen  |              |
+|                                 |                                    | densitometry & flow cytometry,  |              |
+|                                 |                                    |    microdensitometry, pulse     |              |
+|                                 |                                    |   field gel electrophoresis,    |              |
+|                                 |                                    |  reassociation kinetics, whole  |              |
+|                                 |                                    |        genome sequencing        |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        chromosome_number        |         Chromosome number          |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           contig_n50            |             Contig N50             |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|          country_list           |            Country list            |            == gb, ie            |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         ebp_metric_date         |          EBP metric date           |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|            echabs92             |     EC Habitats Directive 1992     |     == echabs92_annex_iib,      |              |
+|                                 |                                    |       echabs92_annex_ivb,       |              |
+|                                 |                                    |       echabs92_annex_iva        |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|      family_representative      |       family_representative        | == asg, cbp, ebpn, cfgp, dtol,  |              |
+|                                 |                                    |     ebpn, endemixit, erga,      |              |
+|                                 |                                    | eurofish, gaga, squalomix, vgp  |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           gc_percent            |             GC percent             |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           gene_count            |             Gene count             |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           genome_size           |            Genome size             |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        genome_size_draft        |         Genome size draft          |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        genome_size_kmer         |          Genome size kmer          |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           habreg_2017           |    Conservation of Habitats and    |   == habreg-sch2, habreg-sch5   |              |
+|                                 |      Species Regulations 2017      |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         haploid_number          |           Haploid number           |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           in_progress           |            in_progress             |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           insdc_open            |             insdc_open             |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         insdc_submitted         |          insdc_submitted           |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|      isb_wildlife_act_1976      |    Irish Statute Book Wildlife     |     == iwa-nsch3, iwa-sch5      |              |
+|                                 |             Act, 1976              |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|            long_list            |             long_list              | == asg, cbp, ebpn, cfgp, dtol,  |              |
+|                                 |                                    |     ebpn, endemixit, erga,      |              |
+|                                 |                                    | eurofish, gaga, squalomix, vgp  |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         marhabreg-2017          |      Conservation of Offshore      |        == marhabreg-sch1        |              |
+|                                 |    Marine Habitats and Species     |                                 |              |
+|                                 |          Regulations 2017          |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|   mitochondrion_assembly_span   |         mitochondrion span         |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|    mitochondrion_gc_percent     |         mitochondrion GC%          |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|            n_percent            |             N percent              |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|              nohit              |               No hit               |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         other_priority          |           other_priority           | == asg, cbp, ebpn, cfgp, dtol,  |              |
+|                                 |                                    |     ebpn, endemixit, erga,      |              |
+|                                 |                                    | eurofish, gaga, squalomix, vgp  |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|      plastid_assembly_span      |            plastid span            |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|       plastid_gc_percent        |            plastid GC%             |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|             ploidy              |               Ploidy               |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+| protection_of_badgers_act_1992  |   Protection of Badgers Act 1992   |          == badgers92           |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|            published            |             published              |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|         sample_acquired         |          sample_acquired           |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        sample_collected         |          sample_collected          |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|       sample_collected_by       |        sample_collected_by         |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|           sample_sex            |             Sample sex             |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|          scaffold_n50           |            Scaffold N50            |     !=, <, <=, =, ==, >, >=     |   min, max   |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        sequencing_status        |         sequencing_status          |    == published, insdc_open,    |              |
+|                                 |                                    |  insdc_submitted, in_progress,  |              |
+|                                 |                                    |        sample_acquired,         |              |
+|                                 |                                    |        sample_collected         |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|        sex_determination        |         Sex Determination          |                                 |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|             target              |               Target               |     !=, <, <=, =, ==, >, >=     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+|            waca_1981            | Wildlife and Countryside Act 1981  |     == waca-sch1, waca-sch5     |              |
++---------------------------------+------------------------------------+---------------------------------+--------------+
+ NCBI taxon ranks:
+
+ biotype, clade, class, cohort, family, forma, forma specialis, genotype, genus, infraclass,
+ infraorder, isolate, kingdom, morph, no rank, order, parvorder, pathogroup, phylum, section, series, serogroup,
+ serotype, species, species group, species subgroup, strain, subclass, subcohort, subfamily, subgenus, subkingdom,
+ suborder, subphylum, subsection, subspecies, subtribe, superclass, superfamily, superkingdom, superorder, superphylum,
+ tribe, varietas
 ```
 
-Then we can use the `-e, --expression` flag to add to our queries.
-
-For example, we can make a search query across all flowering plants for genome sizes:
+Let's take a look at a few more examples. We can make a search query across all flowering plants for genome sizes:
 
 `goat search -dgt Magnoliopsida`
 
@@ -192,11 +229,11 @@ Anagallis arvensis
 
 ## `goat search` variable control
 
-A user can control the variables selected more tightly with the `-v, --variables` flag. For example if you want only assembly span data and nothing else, you must specify it here. If you run:
+As I started to use above, a user can control the variables selected more tightly with the `-v, --variables` flag. For example if you want only assembly span data and nothing else, you must specify it here. If you run:
 
 `goat search -dat Magnoliopsida`
 
-This returns:
+This returns assembly_level and assembly_span by default:
 
 ```
 [-]     For search query Magnoliopsida, size specified (50) was less than the number of results returned, (1414).
@@ -207,7 +244,7 @@ taxon_id        taxon_rank      scientific_name assembly_level  assembly_span
 ...
 ```
 
-Whereas `goat search -dt Magnoliopsida -v"assembly_span"` will not also return assembly level:
+Whereas `goat search -dt Magnoliopsida -v"assembly_span"` will only return assembly_span:
 
 ```
 [-]     For search query Magnoliopsida, size specified (50) was less than the number of results returned, (1216).
@@ -216,4 +253,5 @@ taxon_id        taxon_rank      scientific_name assembly_span
 3847    species Glycine max     990037049
 3827    species Cicer arietinum 511683526
 304102  forma   Medicago truncatula f. tricycla 419412056
+...
 ```

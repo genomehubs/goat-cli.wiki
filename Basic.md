@@ -1,11 +1,9 @@
-# Basics
-
-goat-cli currently has four subcommands. Running `goat help` shows the below output.
+goat-cli currently has four subcommands. Running `goat` or `goat help` shows the below output.
 
 ```
-goat 0.1.4
-Max Brown <mb39@sanger.ac.uk>
-GoaTs on a terminal. Combine flags to query metadata for any species.
+goat 0.1.51
+Max Brown, Richard Challis, Sujai Kumar, Cibele Sotero-Caio <goat@genomehubs.org>
+Genomes on a Tree. Query metadata across the tree of life.
 
 USAGE:
     goat [SUBCOMMAND]
@@ -15,11 +13,11 @@ OPTIONS:
     -V, --version    Print version information
 
 SUBCOMMANDS:
-    count     Query the GoaT count API. Return the number of hits from any search.
+    search    Query metadata for any taxon across the tree of life.
+    count     Return the number of hits from any "goat search" query.
+    lookup    Return information relating to a taxon name, e.g. synonyms, authorities.
+    newick    Generate a newick tree from input taxa.
     help      Print this message or the help of the given subcommand(s)
-    lookup    Query the GoaT lookup API.
-    newick    Query the GoaT record API, and return a newick.
-    search    Query the GoaT search API.
 ```
 
 ## goat search
@@ -46,7 +44,7 @@ Adding a single flag for a variable returns only that variable as output - the d
 
 ### Special flags
 
-Five special flags can be mentioned at this point. These flags don't correspond to variables but influence the underlying data, or how it is reported.
+Six special flags can be mentioned at this point. These flags don't correspond to variables but influence the underlying data, or how it is reported.
 
 #### Raw flag
 
@@ -72,62 +70,70 @@ Adding `-i, --include-estimates` will force the search to include estimates for 
 
 The `-u, --url` flag returns the underlying URL(s) which is requested by `goat-cli`. Mainly used for debugging URLs.
 
+#### Tax-rank flag
+
+The `--tax-rank` flag returns the result at the level of the taxonomic rank you supply. I don't know, maybe you want to find all tribes of flowering plants:
+
+`goat search -dit Magnoliopsida --tax-rank tribe --size 849 | awk '{print $3}'` (there are 849 currently)
+
 ### Current man page
 
 ```
-goat-search 0.1.4
-Query the GoaT search API.
+goat-search 0.1.51
+Query metadata for any taxon across the tree of life.
 
 USAGE:
     goat search [OPTIONS]
 
 OPTIONS:
-    -a, --assembly                   Print assembly data (span & level)
-    -A, --all                        Print all currently implemented GoaT variables.
-    -b, --busco                      Print BUSCO estimates.
-    -B, --bioproject                 Print the bioproject and biosample ID of records.
-    -c, --c-values                   Print c-value data.
-    -C, --country-list               Print list of countries where taxon is found.
-    -d, --descendents                Get information for all descendents of a common ancestor.
-    -D, --date                       Print EBP & assembly dates.
-    -e, --expression <expression>    Experimental expression parser.
+    -t, --taxon <taxon>              The taxon to search. An NCBI taxon ID, or the name of a taxon
+                                     at any rank.
     -f, --file <file>                A file of NCBI taxonomy ID's (tips) and/or binomial names.
                                      Each line should contain a single entry.
                                      File size is limited to 500 entries.
-    -g, --genome-size                Print genome size data.
-    -G, --gene-count                 Print gene count data.
-    -h, --help                       Print help information
-    -i, --include-estimates          Include ancestral estimates. Omitting this flag includes only
-                                     direct estimates from a taxon. Cannot be used with --raw.
-    -k, --karyotype                  Print karyotype data (chromosome number & haploid number).
-    -l, --legislation                Print legislation data.
-    -m, --mitochondria               Print mitochondrial genome size & GC%.
-    -n, --names                      Print all associated name data (synonyms, Tree of Life ID, and
-                                     common names).
-    -N, --n50                        Print the contig & scaffold n50 of assemblies.
-    -p, --plastid                    Print plastid genome size & GC%.
-    -P, --ploidy                     Print ploidy estimates.
-        --print-expression           Print all variables in GoaT currently, with their associated
-                                     variants.
-                                     Useful for construction of expressions.
-    -r, --raw                        Print raw values (i.e. no aggregation/summary).
+    -v, --variables <variables>      Variable parser. Input a comma separated string of variables.
+    -s, --size <size>                The number of results to return. Max 50,000 currently.
+                                     [default: 50]
     -R, --ranks <ranks>              Choose a rank to display with the results. All ranks up to the
                                      given rank are displayed. [default: none] [possible values:
                                      none, subspecies, species, genus, family, order, class, phylum,
                                      kingdom, superkingdom]
-    -s, --size <size>                The number of results to return. Max 50,000 currently.
-                                     [default: 50]
+    -e, --expression <expression>    Use an expression to filter results server-side.
+        --tax-rank <tax-rank>        The taxonomic rank to return the results at.
+    -a, --assembly                   Print assembly data (span & level)
+    -b, --busco                      Print BUSCO estimates.
+    -g, --gc-percent                 Print GC%.
+    -k, --karyotype                  Print karyotype data (chromosome number & haploid number).
+    -G, --genome-size                Print genome size data.
+    -B, --bioproject                 Print the bioproject and biosample ID of records.
+    -N, --n50                        Print the contig & scaffold n50 of assemblies.
+    -D, --date                       Print EBP & assembly dates.
+        --gene-count                 Print gene count data.
+    -m, --mitochondria               Print mitochondrial genome assembly size & GC%.
+    -p, --plastid                    Print plastid genome assembly size & GC%.
     -S, --sex-determination          Print sex determination data.
+    -P, --ploidy                     Print ploidy estimates.
+    -c, --c-values                   Print c-value data.
+    -l, --legislation                Print legislation data.
+        --target-lists               Print target list data associated with each taxon.
+    -C, --country-list               Print list of countries where taxon is found.
         --status                     Print all data associated with how far this taxon has
                                      progressed with genomic sequencing.
                                      This includes sample collection, acquisition, progress in
                                      sequencing, and whether submitted to INSDC.
-    -t, --taxon <taxon>              The taxon to search. An NCBI taxon ID, or the name of a taxon
-                                     at any rank.
+    -n, --names                      Print all associated name data (synonyms, Tree of Life ID, and
+                                     common names).
+    -A, --all                        Print all currently implemented GoaT-CLI variables.
+    -r, --raw                        Print raw values (i.e. no aggregation/summary).
+    -d, --descendents                Get information for all descendents of a common ancestor.
     -T, --tidy                       Print data in tidy format.
-        --target-lists               Print target list data associated with each taxon.
+    -i, --include-estimates          Include ancestral estimates. Omitting this flag includes only
+                                     direct estimates from a taxon. Cannot be used with --raw.
+        --print-expression           Print all variables in GoaT currently, with their associated
+                                     variants.
+                                     Useful for construction of expressions.
     -u, --url                        Print the underlying GoaT API URL(s). Useful for debugging.
-    -v, --variables <variables>      Variable parser. Input a comma separated string of variables.
+    -h, --help                       Print help information
     -V, --version                    Print version information
 ```
 
@@ -150,18 +156,18 @@ A user can query multiple taxon ID's at the same time in a comma separated list.
 ### Current man page
 
 ```
-goat-lookup 0.1.4
-Query the GoaT lookup API.
+goat-lookup 0.1.51
+Return information relating to a taxon name, e.g. synonyms, authorities.
 
 USAGE:
     goat lookup [OPTIONS]
 
 OPTIONS:
-    -h, --help             Print help information
-    -s, --size <size>      The number of results to return. [default: 10]
     -t, --taxon <taxon>    The taxon to search. An NCBI taxon ID, or the name of a taxon at any
                            rank.
     -u, --url              Print lookup URL.
+    -s, --size <size>      The number of results to return. [default: 10]
+    -h, --help             Print help information
     -V, --version          Print version information
 ```
 
@@ -170,19 +176,19 @@ OPTIONS:
 GoaT can also return trees. Given a clade, or a string of clades, a newick tree (cladogram) will be returned.
 
 ```
-goat-newick 0.1.4
-Query the GoaT record API, and return a newick.
+goat-newick 0.1.51
+Generate a newick tree from input taxa.
 
 USAGE:
     goat newick [OPTIONS]
 
 OPTIONS:
-    -h, --help             Print help information
-    -r, --rank <rank>      The number of results to return. [default: species] [possible values:
-                           species, genus, family, order]
     -t, --taxon <taxon>    The taxon to return a newick of. Multiple taxa will return the joint
                            tree.
     -u, --url              Print lookup URL.
+    -r, --rank <rank>      The number of results to return. [default: species] [possible values:
+                           species, genus, family, order]
+    -h, --help             Print help information
     -V, --version          Print version information
 ```
 

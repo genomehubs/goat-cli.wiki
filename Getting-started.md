@@ -6,14 +6,14 @@ Get the latest release by using the commands below.
 
 ```bash
 # for mac
-curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.3/goat_mac_0.1.3" > goat && chmod +x goat
+curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.5/goat_mac_0.1.5" > goat && chmod +x goat
 # and linux (ubuntu)
-curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.3/goat_ubuntu_0.1.3" > goat && chmod +x goat
+curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.5/goat_ubuntu_0.1.5" > goat && chmod +x goat
 ```
 
 ## Build from source
 
-First download Rust if you haven't already.
+First download Rust if you haven't already (why not?!). `goat` *should* work on the most up to date version of Rust.
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
@@ -26,4 +26,9 @@ git clone https://github.com/genomehubs/goat-cli
 cd goat-cli && cargo build --release
 # executable is in ./target/release/goat
 ./target/release/goat search --help
+
+# or to install into your path
+cd goat-cli && cargo install --path .
+# type goat!
+goat
 ```
