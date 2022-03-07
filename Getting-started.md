@@ -1,5 +1,13 @@
 # Download
 
+## Conda
+
+Probably easiest to grab from <a href="https://anaconda.org/bioconda/goat">conda</a>:
+
+```bash
+conda install -c bioconda goat
+```
+
 ## Download from releases
 
 Get the latest release by using the commands below.
