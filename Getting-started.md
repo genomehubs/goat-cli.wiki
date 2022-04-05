@@ -19,7 +19,17 @@ curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.5/goat_mac
 curl -L "https://github.com/genomehubs/goat-cli/releases/download/0.1.5/goat_ubuntu_0.1.5" > goat && chmod +x goat
 ```
 
-## Build from source
+## Rust
+
+### Get from crates.io
+
+If you have the rust toolchain installed:
+
+```bash
+cargo install goat-cli
+```
+
+### Build from source
 
 First download Rust if you haven't already (why not?!). `goat` *should* work on the most up to date version of Rust.
 
