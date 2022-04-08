@@ -9,13 +9,13 @@ GoaT has other user interfaces too. Check out either the website, or the API Doc
 
 ## Sections
 
-For installation and getting started - <b>[Getting started](https://github.com/genomehubs/goat-cli/wiki/Getting-started)</b>
+For installation and getting started - <b>[Getting started](https://github.com/genomehubs/goat-cli/wiki/1.-Getting-started)</b>
 
-For basic exploration of the command line tool - <b>[Basics](https://github.com/genomehubs/goat-cli/wiki/Basic)</b>
+For basic exploration of the command line tool - <b>[Basics](https://github.com/genomehubs/goat-cli/wiki/2.-Basic)</b>
 
-For more advanced use cases - <b>[Advanced](https://github.com/genomehubs/goat-cli/wiki/Advanced)</b>
+For more advanced use cases - <b>[Advanced](https://github.com/genomehubs/goat-cli/wiki/3.-Advanced)</b>
 
-For examples - <b>[Examples](https://github.com/genomehubs/goat-cli/wiki/Examples)</b>
+For examples - <b>[Examples](https://github.com/genomehubs/goat-cli/wiki/4.-Examples)</b>
 
 ## Acknowledgements
 
@@ -23,4 +23,4 @@ Many thanks to Richard Challis, Sujai Kumar, and Cibele Sotero-Caio, who develop
 
 ## Citation
 
-...
+Manuscript in progress!
