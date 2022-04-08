@@ -62,7 +62,7 @@ goat search -dt Magnoliopsida -v "mitochondrion_assembly_span" --size 200
 I can already see a pretty wide variation. Let's filter this to look at genomes greater than 1Mb!
 
 ```bash
-goat search -dt Magnoliopsida -v"mitochondrion_assembly_span" -e"mitochondrion_assembly_span > 1000000"
+goat search -dt Magnoliopsida -v "mitochondrion_assembly_span" -e "mitochondrion_assembly_span > 1000000"
 ```
 
 Only 7 species so far huh.

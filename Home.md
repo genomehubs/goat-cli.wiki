@@ -1,8 +1,8 @@
 ## Introduction
 
-goat-cli is a command line tool with the primary aim of making genome metadata across the tree of life easy to access for all. With few exceptions, all of the output is tab-separated, making it easy to manipulate the data for downstream processing or analyses. This can be done by saving the output to file, or chaining commands in pipes.
+goat-cli is a command line tool with the primary aim of making genome metadata across the tree of life easy to access for all. With few exceptions, all of the output is tab-separated, making it easy to view and manipulate the data for downstream processing or analyses.
 
-For a just as flexible and powerful interface for GoaT, please visit either the website, or the API Docs:
+GoaT has other user interfaces too. Check out either the website, or the API Docs:
 
 - https://goat.genomehubs.org/
 - https://goat.genomehubs.org/api

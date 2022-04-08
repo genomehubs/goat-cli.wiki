@@ -1,7 +1,7 @@
-goat-cli currently has four subcommands. Running `goat` or `goat help` shows the below output.
+goat-cli currently has four subcommands. Running `goat` or `goat help` shows the below output. 
 
 ```
-goat 0.1.51
+goat 0.1.53
 Max Brown, Richard Challis, Sujai Kumar, Cibele Sotero-Caio <goat@genomehubs.org>
 Genomes on a Tree. Query metadata across the tree of life.
 
@@ -52,15 +52,21 @@ Adding `-r, or --raw` to any search will report the source of each value, and co
 
 #### Include estimates flag
 
-Adding `-i, --include-estimates` will force the search to include estimates for a taxon. Note that with multiple variables, estimates are included by default if at least one variable for that record has a direct estimate. To override this behaviour you must use `-r`.
+Adding `-i, --include-estimates` will force the search to include estimates for a taxon. Note that with multiple variables, estimates are included by default if at least one variable for that record does not have a direct estimate. 
+
+To override this behaviour you must use the `-r` flag.
+
+If combined with `-d` (see below), this will list **all** the taxa for a given node, regardless of whether there is direct data for them or not.
 
 #### Descendents flag
 
 `-d, --descendents` is a really powerful flag that returns a search for an input taxon, and all of its descendents in the tree. For example an input taxon at the family level will return results for all subfamilies, genera, species, subspecies... etc from the search.
 
+If you want all the descendents at a given rank, use the `--tax-rank` flag (see below).
+
 #### Ranks flag
 
-`-R, or --ranks` will expand a TSV to give all the taxonomic ranks down to and including the rank specified. For example `--ranks species`, will return each taxonomic rank from superkingdom -> species.
+`-R, or --ranks` will expand a TSV to give all the taxonomic ranks down to and including the rank specified as separate columns. For example `--ranks species`, will return each taxonomic rank from superkingdom -> species as separate columns.
 
 #### Tidy format
 
@@ -76,10 +82,16 @@ The `--tax-rank` flag returns the result at the level of the taxonomic rank you 
 
 `goat search -dit Magnoliopsida --tax-rank tribe --size 849 | awk '{print $3}'` (there are 849 currently)
 
+#### Progress bar flag
+
+If you think the command submitted will take a long time, add the `--progress-bar` flag. 
+
 ### Current man page
 
+Here is the full list of options.
+
 ```
-goat-search 0.1.51
+goat-search 0.1.53
 Query metadata for any taxon across the tree of life.
 
 USAGE:
@@ -132,6 +144,7 @@ OPTIONS:
         --print-expression           Print all variables in GoaT currently, with their associated
                                      variants.
                                      Useful for construction of expressions.
+        --progress-bar               Add a progress bar to large queries, to estimate time left.
     -u, --url                        Print the underlying GoaT API URL(s). Useful for debugging.
     -h, --help                       Print help information
     -V, --version                    Print version information
@@ -156,7 +169,7 @@ A user can query multiple taxon ID's at the same time in a comma separated list.
 ### Current man page
 
 ```
-goat-lookup 0.1.51
+goat-lookup 0.1.53
 Return information relating to a taxon name, e.g. synonyms, authorities.
 
 USAGE:
@@ -176,7 +189,7 @@ OPTIONS:
 GoaT can also return trees. Given a clade, or a string of clades, a newick tree (cladogram) will be returned.
 
 ```
-goat-newick 0.1.51
+goat-newick 0.1.53
 Generate a newick tree from input taxa.
 
 USAGE:
@@ -188,6 +201,7 @@ OPTIONS:
     -u, --url              Print lookup URL.
     -r, --rank <rank>      The number of results to return. [default: species] [possible values:
                            species, genus, family, order]
+        --progress-bar     Add a progress bar to large queries, to estimate time left.
     -h, --help             Print help information
     -V, --version          Print version information
 ```
