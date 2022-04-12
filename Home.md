@@ -15,7 +15,7 @@ For basic exploration of the command line tool - <b>[Basics](https://github.com/
 
 For more advanced use cases - <b>[Advanced](https://github.com/genomehubs/goat-cli/wiki/3.-Advanced)</b>
 
-For examples - <b>[Examples](https://github.com/genomehubs/goat-cli/wiki/4.-Examples)</b>
+For a tutorial - <b>[Tutorial](https://github.com/genomehubs/goat-cli/wiki/4.-Tutorial)</b>
 
 ## Acknowledgements
 
