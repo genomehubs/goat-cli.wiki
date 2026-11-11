@@ -1,42 +1,33 @@
 ## Introduction
 
-`goat-cli` is a command line tool with the primary aim of making genome metadata across the tree of life easy to access for all. With few exceptions, all of the output is tab-separated, making it easy to view and manipulate the data for downstream processing or analyses.
+`goat-cli` is a command line tool for [Genomes on a Tree (GoaT)](https://goat.genomehubs.org/), with the aim of making genome metadata across the tree of life easy to access for all. Output is tab separated by default (CSV and JSON are available too), so it is easy to view, filter and pass on to other tools.
 
-GoaT has other user interfaces too. Check out either the website, or the API Docs:
+GoaT has other interfaces too: the [website](https://goat.genomehubs.org/) and the [API](https://goat.genomehubs.org/api-docs/), which `goat-cli` uses.
 
-- https://goat.genomehubs.org/
-- https://goat.genomehubs.org/api
+## Which version this wiki describes
 
-## News
+This wiki describes `goat-cli` as it is on the `main` branch (November 2026). The latest release, **0.2.53** (February 2025), predates most of it, and bioconda and crates.io are older still (0.2.5). Until the next release, [install from source](https://github.com/genomehubs/goat-cli/wiki/1.-Getting-started) to follow these pages.
 
-### 30.06.22
+## What's new since 0.2.53
 
-**Note that version 0.2.0 has breaking changes from 0.1.55**.
-
-- `goat-cli search <flags>` is now `goat-cli taxon search <flags>`
-- `goat-cli count <flags>` is now `goat-cli taxon count <flags>`
-- `goat-cli lookup <flags>` is now `goat-cli taxon lookup <flags>`
-- `goat-cli newick <flags>` is now `goat-cli taxon newick <flags>`
-
-This change is to reflect the type of data index being used here (taxon). It follows that there are other data indexes. The only other currently implemented is assembly.
-
-- `goat-cli assembly search`
-- `goat-cli assembly count`
-- `goat-cli assembly lookup`
-
-These commands return data which is assembly-centric, as opposed to taxon-centric data. 
-
-This code refactoring also allows us to add further indexes when we can!
+- **Reports**: `taxon hist`, `taxon scatter`, `taxon arc` and `taxon sources`, printed as tables.
+- **Records**: `taxon record` and `assembly record` show every field of a record with its value, aggregation and sources, or its names or lineage.
+- **Output formats**: `-F/--format tsv|csv|json` on most commands.
+- **Expressions**: `OR`, value lists, `!` negation, `null`, functions such as `max()` and `length()`, `:direct`-style subsets, and searching without a taxon. Typos get a "did you mean" suggestion. See [EXPRESSIONS.md](https://github.com/genomehubs/goat-cli/blob/main/EXPRESSIONS.md).
+- **Sorting and depth**: `--sort-by`/`--sort-order` on `search`; `--tax-depth` with `-d`.
+- **Shell completions**: `goat-cli completions <shell>`.
+- **Speed**: up to 8 requests at once, gzip, and a cached field list.
+- Fixes throughout, e.g. exit codes, `newick -n`, and errors from the API that used to be printed as data.
 
 ## Sections
 
-For installation and getting started - <b>[Getting started](https://github.com/genomehubs/goat-cli/wiki/1.-Getting-started)</b>
+- **[Getting started](https://github.com/genomehubs/goat-cli/wiki/1.-Getting-started)**: install, shell completions.
+- **[Basics](https://github.com/genomehubs/goat-cli/wiki/2.-Basic)**: searching, counting, looking up and records, for the taxon and assembly indexes.
+- **[Advanced](https://github.com/genomehubs/goat-cli/wiki/3.-Advanced)**: expressions, choosing variables, estimates and direct values, sorting, output formats.
+- **[Tutorial](https://github.com/genomehubs/goat-cli/wiki/4.-Tutorial)**: a walk through `goat-cli` with flowering plants.
+- **[Reports and trees](https://github.com/genomehubs/goat-cli/wiki/5.-Reports-and-trees)**: histograms, scatter plots, arcs, sources and newick trees.
 
-For basic exploration of the command line tool - <b>[Basics](https://github.com/genomehubs/goat-cli/wiki/2.-Basic)</b>
-
-For more advanced use cases - <b>[Advanced](https://github.com/genomehubs/goat-cli/wiki/3.-Advanced)</b>
-
-For a tutorial - <b>[Tutorial](https://github.com/genomehubs/goat-cli/wiki/4.-Tutorial)</b>
+Known problems in the GoaT API that affect `goat-cli` are listed in [ISSUES.md](https://github.com/genomehubs/goat-cli/blob/main/ISSUES.md).
 
 ## Acknowledgements
 
@@ -44,4 +35,6 @@ Many thanks to Richard Challis, Sujai Kumar, and Cibele Sotero-Caio, who develop
 
 ## Citation
 
-Manuscript in progress!
+If you use GoaT, please cite:
+
+Challis R, Kumar S, Sotero-Caio C, Brown M, Blaxter M. Genomes on a Tree (GoaT): A versatile, scalable search engine for genomic and sequencing project metadata across the eukaryotic tree of life. *Wellcome Open Research* 2023, 8:24. [doi:10.12688/wellcomeopenres.18658.1](https://doi.org/10.12688/wellcomeopenres.18658.1)
