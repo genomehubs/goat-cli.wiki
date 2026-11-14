@@ -6,18 +6,21 @@ GoaT has other interfaces too: the [website](https://goat.genomehubs.org/) and t
 
 ## Which version this wiki describes
 
-This wiki describes `goat-cli` as it is on the `main` branch (November 2026). The latest release, **0.2.53** (February 2025), predates most of it, and bioconda and crates.io are older still (0.2.5). Until the next release, [install from source](https://github.com/genomehubs/goat-cli/wiki/1.-Getting-started) to follow these pages.
+This wiki describes **goat-cli 0.3.0** (November 2026). [Install it](https://github.com/genomehubs/goat-cli/wiki/1.-Getting-started) from the release binaries, crates.io or bioconda, and check with `goat-cli --version`. Older versions (0.2.x) have a different command line in places.
 
-## What's new since 0.2.53
+## What's new in 0.3.0
 
 - **Reports**: `taxon hist`, `taxon scatter`, `taxon arc` and `taxon sources`, printed as tables.
 - **Records**: `taxon record` and `assembly record` show every field of a record with its value, aggregation and sources, or its names or lineage.
 - **Output formats**: `-F/--format tsv|csv|json` on most commands.
-- **Expressions**: `OR`, value lists, `!` negation, `null`, functions such as `max()` and `length()`, `:direct`-style subsets, and searching without a taxon. Typos get a "did you mean" suggestion. See [EXPRESSIONS.md](https://github.com/genomehubs/goat-cli/blob/main/EXPRESSIONS.md).
+- **Expressions**: `OR`, value lists, `!` negation, `null`, functions such as `max()` and `length()`, `:direct`-style subsets, and searching without a taxon. Typos get a "did you mean" suggestion. See [EXPRESSIONS.md](https://github.com/genomehubs/goat-cli/blob/main/EXPRESSIONS.md), which ends with recipes for tracking projects and samples.
 - **Sorting and depth**: `--sort-by`/`--sort-order` on `search`; `--tax-depth` with `-d`.
 - **Shell completions**: `goat-cli completions <shell>`.
 - **Speed**: up to 8 requests at once, gzip, and a cached field list.
-- Fixes throughout, e.g. exit codes, `newick -n`, and errors from the API that used to be printed as data.
+- **No OpenSSL needed**: the binaries run on current Linux distributions.
+- Fixes throughout, e.g. exit codes, `arc -t` proportions, lineage counts, `newick -n`, and API errors that used to be printed as data.
+
+The full list is in the [changelog](https://github.com/genomehubs/goat-cli/blob/main/CHANGELOG.md).
 
 ## Sections
 
